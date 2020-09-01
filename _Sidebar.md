@@ -1,5 +1,6 @@
 * [Home](../wiki)
 * [Core Concepts](Concepts)
+* [Getting Started](GettingStarted)
 * Data API
 	* [Resources, Metadata, & References](ResourcesMetadataReferences)
 	* [Working with Items](WorkingWithItems)
