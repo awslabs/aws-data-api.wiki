@@ -15,5 +15,7 @@
 	* [Data Lake Integration](DataLake)
 	* [Logging & Monitoring](Monitoring)
 	* [Advanced Integration](Streams)
+	* [API Reference](http://github.com/awslabs/aws-data-api-python-sdk/CallingMethods.md)
+	* [Beta Status](BetaStatus)
 * [Python SDK](https://github.com/awslabs/aws-data-api-python-sdk)
 * [Data API Console](https://github.com/awslabs/aws-data-api-ux)

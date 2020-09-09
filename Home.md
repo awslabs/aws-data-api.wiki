@@ -1,4 +1,4 @@
-# AWS Data API's
+# AWS Data API's - [BETA]
 
 AWS Data API's give you the ability to create data oriented application API's that deliver the speed, scalability, reliability, and security of a sophisticated NOSQL platform with zero coding or configuration, and no servers to manage. In seconds, you can create a new Data API Namespace that includes strong data models, natural language search, and sophisticated data lineage tracking, presented as an HTTPS REST API.
 

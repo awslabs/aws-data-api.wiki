@@ -64,9 +64,9 @@ Once done, you can run `bin/deploy` with the following arguments:
 * `-action` (optional) - The deployment module can be used just to generate or view the needed configuration files, but not actually deploy to production. Set this argument to `dry-run` to view the configuration, `prepare` to generate output files, or omit to generate and deploy to the target account.
 * `-verbose` (optional) - The deployment will print all generated configuration files to stdout when True.
 
-### Programmatic Deployment
+### Programmatic Configuration
 
-You can also generate the required configuration files directly from a python environment by:
+You can generate the required configuration files directly from a python environment by:
 
 ```
 import sys
