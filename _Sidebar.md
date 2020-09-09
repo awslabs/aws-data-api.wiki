@@ -15,8 +15,5 @@
 	* [Data Lake Integration](DataLake)
 	* [Logging & Monitoring](Monitoring)
 	* [Advanced Integration](Streams)
-* Python SDK
-	* [Installing the Client](PythonClientInstall)
-	* [Setting up credentials and getting connected](PythonClientCredentials)
-	* [Calling Data API Methods](PythonClientCallingMethods)
+* [Python SDK](https://github.com/awslabs/aws-data-api-python-sdk)
 * [Data API Console](https://github.com/awslabs/aws-data-api-ux)
