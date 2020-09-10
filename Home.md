@@ -16,7 +16,7 @@ A Data API is provisioned within your account, and provides a fully managed and 
 | Test  | `https://<api-guid>.data-api.<region>.amazonaws.com/test` |
 | Prod  | `https://<api-guid>.data-api.<region>.amazonaws.com/` |
 
-You can add new Stages through the Data API Console, CLI, or AWS SDK's. Data that is stored within a Data API is only stored within the AWS Region specified, and you must grant access to the API to enable other security Principals access.
+You can also use custom domains, apply custom routing rules, and inject CORS restrictions. Data that is stored within a Data API is only stored within the AWS Region specified, and you use standard AWS IAM to grant access to your API paths via OAuth2.
 
 Data API's follow a [HATEOAS](https://en.wikipedia.org/wiki/HATEOAS) structure, meaning that HTTP verbs are used to represent the type of operation you want to perform:
 
