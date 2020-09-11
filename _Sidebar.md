@@ -12,7 +12,7 @@
 	* [Item Masters](ItemMasters)
 	* [Item Versions & Concurrency](ConcurrencyControl)
 	* [Search](Search)
-	* [Data Lake Integration](DataLake)
+	* [Data Lake Integration](DataLakeIntegration)
 	* [Logging & Monitoring](Monitoring)
 	* [Advanced Integration](Streams)
 	* [API Reference](http://github.com/awslabs/aws-data-api-python-sdk/CallingMethods.md)
