@@ -88,9 +88,21 @@ __Q: Are Data API’s an application service, or for analytics?__
 
 Both! Data API’s expose an HTTP REST API which makes it easy to integrate with applications, and you can download the OpenAPI specification for your Data API from the AWS console. However, the structure of your Data API’s are also exposed through AWS Glue Data Catalog, which means that you can build analytics applications directly against your master data, or you can export data from your API to Amazon S3. Have a look at [Data Lake Integration](DataLakeIntegration) for details.
 
-__Q: How can I mirror my application RDBMS data into a Data API?__
+__Q: Are Data API's Highly Available?__
 
-The AWS Database Migration Service (DMS) supports both one-time and continuous replication from a relational database to a Data API. However, the intended use of Data API’s is to replace application RDBMS platforms, and instead allow multiple application tenants within a business to access a single API for a business data type. This then allows the [ItemMaster](ItemMasters) features to enable cross-business collaboration and data unification based upon the processing rules you determine.
+Yes. Data API's are hosted on AWS Native Services that are all multi-AZ in nature:
+
+* CloudFront
+* API Gateway
+* AWS Lambda
+* DynamoDB
+* AWS Glue
+* Kinesis Firehose
+
+There are additional integrations for Data API's that you can configure which require you to design the HA strategy:
+
+* AWS Neptune for Data Lineage and References tracking
+* Amazon Elasticsearch Service Domains for natural language search.
 
 __Q: How are business rules managed in a Data API Architecture?__
 
