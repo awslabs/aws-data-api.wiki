@@ -32,19 +32,9 @@ In order to create these resources, Data API's needs some information from you, 
 * Which security group to use for network connectivity
 * Whether you want to turn on [AWS X-Ray](https://aws.amazon.com/xray) Tracing
 
-To create a deployment, you must use the built in deployment module, which generates the required configuration files. Once done, this module will deploy Data API's into a target account via the command line, or you can alternatively use [CDK](https://aws.amazon.com/blogs/developer/deploying-aws-chalice-application-using-aws-cloud-development-kit) to deploy Data API's.
+To create a deployment, you can use the built in deployment module, which generates the required configuration files and provides options to deploy to your AWS Account.
 
-### Custom Domains
-
-AWS Data API's support custom domain names, but they do require several specific steps both before and after setup. To use custom domains:
-
-1. Purchase the domain name from the Registrar of your choice
-	* This can be done directly through Route53 and a Hosted Zone will be created for you
-2. Create a Route53 Hosted Zone which will be used for the domain, and import the zone file for the domain
-3. Use AWS Certificate Manager to create an SSL Certificate for your custom domain name. This Certificate must be created in us-east-1. Take a note of the Certificate ARN
-4. Use parameter `-deploy-custom-domain` during deployment which will include the custom domain name, the Certificate ARN, and an optional URL prefix
-
-### Command Line
+### Deployment Helper
 
 To deploy from the command line, your workstation must have a valid [AWS Command Line](https://aws.amazon.com/cli) configuration, including credentials which will be used to target the account for installation. You must also set environment variable [`AWS_REGION`](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html) to the location where the Data API should be installed.
 
@@ -104,9 +94,19 @@ There are two files created during the above steps:
 2. `iam_policy.json`, the IAM Policy granted to the underlying Lambda functions that enable Data API's to work. This policy grants access to Stage specific resources.
 3. `chalicelib/cors.json`, which includes CORS directives to allow https requests from alternative domains.
 
-### Completing custom domain configuration
+### Deploying with a previous used or hand rolled configuration
 
-Once you have deployed to your account, you will see information such as below:
+If you wish to bypass creating a configuration, want to deploy a new stage with the previous configuration, or use a configuration file that you created separately, you can instead directly through AWS Chalice:
+
+```
+chalice deploy --stage
+```
+
+This command will use the contents of `.chalicelib/config.json` and `./iam_policy.json`, which includes security groups, subnets, and stage specific permissions. This should be only used by advanced administrators.
+
+### Deployment Output
+
+The deployment log will include output similar to:
 
 ```
 Resources deployed:
@@ -120,7 +120,19 @@ Resources deployed:
       AliasDomainName: dbfje2qy9pn4z.cloudfront.net
 ```
 
-Please follow these instructions using the AWS Console:
+### Custom Domains
+
+AWS Data API's support custom domain names, but they do require several specific steps both before and after setup. To use custom domains:
+
+1. Purchase the domain name from the Registrar of your choice
+	* This can be done directly through Route53 and a Hosted Zone will be created for you
+2. Create a Route53 Hosted Zone which will be used for the domain, and import the zone file for the domain
+3. Use AWS Certificate Manager to create an SSL Certificate for your custom domain name. This Certificate must be created in us-east-1. Take a note of the Certificate ARN
+4. Use parameter `-deploy-custom-domain` during deployment which will include the custom domain name, the Certificate ARN, and an optional URL prefix
+
+### Completing custom domain configuration
+
+Following deployment of a stage with custom domain information, please follow these instructions using the AWS Console:
 
 1. Navigate to your Route53 Hosted Zone
 2. Under 'Records', select 'Create Record'
