@@ -24,7 +24,7 @@ http POST https://$API_ENDPOINT/$STAGE/MyItem/find Metadata:='{"CostCenter":7003
 
 ## Searching using ES Dialect
 
-Data API's support indexing object changes into ElasticSearch, and then provide information about the ElasticSearch domain per `Namespace` which allows you to connect directly to the ElasticSearch cluster for the purposes of performign searches.
+Data API's support indexing object changes into ElasticSearch, and then provide information about the ElasticSearch domain per `Namespace` which allows you to connect directly to the ElasticSearch cluster for the purposes of performing searches.
 
 ### Getting the ElasticSearch Endpoint
 
@@ -58,7 +58,7 @@ Containing:
 
 You can perform data lineage searches for `References` that have been stored in a Namespace, linking Resources together by using the `/upstream` and `/downstream` API's.
 
-* `Upstream` searches look 'up' the tree for all objects that refer to the provided Resource
-* `Downstream` seachres look 'down' the tree and return all objects that the provided Resource points to
+* `upstream` searches look 'up' the tree for all objects that refer to the provided Resource
+* `downstream` searches look 'down' the tree and return all objects that the provided Resource points to
 
-Lineage searches support a `search_depth` parameter indicating how many 'generations' up or down the lineage tree you wish to search (unspecified by default).
+Lineage searches support a `search_depth` parameter indicating how many 'generations' up or down the lineage tree you wish to search (unlimited by default).
