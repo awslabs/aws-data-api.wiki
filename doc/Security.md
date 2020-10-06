@@ -1,12 +1,76 @@
-Data API's are secured with AWS IAM like all other AWS Services. Once a stage is provisioned in an account, you will see several new IAM Roles have been created per stage:
-
-| IAM Role | Rights |
-| -------- | ------ |
-| `DataAPI-<Stage>-ReadOnly` | Read Only permissions, including Get, List, Endpoints, Registry, Status, Info, Usage, and Search Functions such as Find and Upstream/Downstream |
-| `DataAPI-<Stage>-ReadWrite` | Read/Write permissions, including Put, Update, Understand, Delete, Restore, and Export |
-| `DataAPI-<Stage>-Administrator` | Administrative permissions, including Provision, Drop, Schema Operations, ItemMaster Operations|
-
 ## Optional IAM Roles
+
+### Firehose Delivery Role
+
+Your Data API obtains rights to push data into Kinesis Firehose, for the purposes of forwarding data into an Elasticsearch Service Domain, if one is configured. Before this can be setup, you must configure a Role that allows Firehose to write to Elasticsearch, and to write failed record batches to S3. 
+
+The following CloudFormation definition can be used to create this role:
+
+```
+{
+  "Type": "AWS::IAM::Role",
+  "Properties": {
+    "RoleName": "FirehoseDeliverToES",
+    "Description": "Role allowing Kinesis Firehose to deliver data to Elasticsearch Service, create log entries, and write failed index documents to S3",
+    "AssumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": [
+              "firehose.amazonaws.com"
+            ]
+          },
+          "Action": [
+            "sts:AssumeRole"
+          ]
+        }
+      ]
+    },
+    "Policies": [
+		{
+		    "Version": "2012-10-17",
+		    "Statement": [
+		        {
+		            "Sid": "VisualEditor0",
+		            "Effect": "Allow",
+		            "Action": [
+		                "s3:GetAccessPoint",
+		                "logs:DescribeLogStreams",
+		                "s3:ListBucket",
+		                "es:ESHttpDelete",
+		                "es:ESHttpHead",
+		                "logs:CreateLogStream",
+		                "es:DescribeElasticsearchDomain",
+		                "es:ESHttpPost",
+		                "es:ESHttpPatch",
+		                "es:DescribeElasticsearchDomains",
+		                "s3:PutObjectAcl",
+		                "logs:DescribeDestinations",
+		                "logs:DescribeLogGroups",
+		                "es:ESHttpGet",
+		                "logs:CreateLogGroup",
+		                "logs:PutLogEvents",
+		                "firehose:DescribeDeliveryStream",
+		                "s3:PutObject",
+		                "s3:ObjectOwnerOverrideToBucketOwner",
+		                "es:ListDomainNames",
+		                "s3:ListAllMyBuckets",
+		                "s3:PutObjectVersionAcl",
+		                "es:GetCompatibleElasticsearchVersions",
+		                "firehose:ListDeliveryStreams",
+		                "es:ESHttpPut",
+		                "es:ListElasticsearchVersions"
+		            ],
+		            "Resource": "*"
+		        }
+		    ]
+		}
+    ]
+  }
+}
+```
 
 ### DataAPIGlueCrawlerRole
 
