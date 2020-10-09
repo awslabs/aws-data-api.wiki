@@ -36,7 +36,7 @@ To create a deployment, you can use the built in deployment module, which genera
 
 ### Deployment Helper
 
-To deploy from the command line, your workstation must have a valid [AWS Command Line](https://aws.amazon.com/cli) configuration, including credentials which will be used to target the account for installation. You must also set environment variable [`AWS_REGION`](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html) to the location where the Data API should be installed.
+To deploy from the command line, your workstation must have a valid [AWS Command Line](https://aws.amazon.com/cli) configuration, including credentials which will be used to target the account for installation. You must also set environment variable [`AWS_DEFAULT_REGION`](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html) to the location where the Data API should be installed.
 
 Once done, you can run `bin/deploy` with the following arguments:
 
