@@ -41,7 +41,9 @@ For example, an HTTP request to provision new 'Customer' Data API in Dev stage w
 
 ```
 http PUT https://<myapi-stage>/customer/provision
-{"PrimaryKey":"CustomerID"}
+{
+	"PrimaryKey":"CustomerID"
+}
 ```
 
 You can signficantly modify the behaviour of an API Namespace by adding additional configuration properties, including:
@@ -98,3 +100,102 @@ if you wish to suppress the final export to S3, add parameter:
 `{"DoFinalExport":False}`
 
 When called, by default AWS Data API's will export your `Resources` and `Metadata` as DynamoDB Backups, and drop internal storage.
+
+## Under the Hood
+
+All Data API configuration is managed through a single DynamoDB table, called `AwsDataApi`. This table is organised with the Partition Key of `api`, and Sort Key of `type`. This table leverages a pattern called Attribute Overloading, which when combined with Global Secondary Indexes, creates [extremely flexible](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-gsi-overloading.html) table lookups. In the Data API configuration, the `api` value is always the Namespace for a given API, and there are several `type`s of records stored in the configuration:
+
+* `ApiMetadata`: Stores the configuration settings for an given Namespace
+* `JsonSchema-Resource`: Stores the `Resource` JSON Schemas used for object validation
+* `JsonSchema-Metadata`: Stores the `Metadata` JSON Schemas used for object validation
+
+### `ApiMetadata`
+
+The API Metadata stores all runtime configurations and allows Data API's to perform background, asyncronous updates to the definition of API's. In general, all provisioning exercises follow the workflow of:
+
+1. Update the `ApiMetadata` configuration values
+2. Instruct the Data API to unload it's Namespace cache for the modified data type
+3. Load the Data API Namespace into memory on next access, which will
+	* Validate the structure of the DynamoDB storage and streams for all Resource & Metadata tables
+	* Validate the configuration of Firehose based workflows for sending data to ElasticSearch
+	* Validate the configuration of AWS Glue Crawlers and Catalog registries
+
+The following is an example of the structure of an `ApiMetadata` entry, for an object called `MyItem` in Stage `dev`, located in Dublin Ireland (`eu-west-1`):
+
+```
+{
+  "api": "MyItem-dev",
+  "type": "ApiMetadata",  
+  "AllowRuntimeDeleteModeChange": true,
+  "CatalogDatabase": "data-api",
+  "CrawlerRolename": "glue-role",
+  "DataType": "MyItem-dev",
+  "DeleteMode": "tombstone",
+  "DeployedAccount": "0123456789012",
+  "GremlinAddress": "mygremlinendpoint.eu-west-1.neptune.amazonaws.com:8182",
+  "LastUpdateAction": "update",
+  "LastUpdateDate": "2020-11-06 15:42:55",
+  "LastUpdatedBy": "System",
+  "MetadataIndexes": "CostCenter=string",
+  "NonItemMasterWritesAllowed": true,
+  "PrimaryKey": "id",
+  "region": "eu-west-1",
+  "Resources": [
+    {
+      "name": "EsIndexer_role",
+      "resource_type": "iam_role",
+      "role_arn": "arn:aws:iam::0123456789012:role/AwsDataAPI-MyItem-dev-EsIndexer",
+      "role_name": "AwsDataAPI-MyItem-dev-EsIndexer"
+    },
+    {
+      "lambda_arn": "arn:aws:lambda:eu-west-1:0123456789012:function:AwsDataAPI-MyItem-dev-EsIndexer",
+      "name": "EsIndexer",
+      "resource_type": "lambda_function"
+    },
+    {
+      "name": "api_handler_role",
+      "resource_type": "iam_role",
+      "role_arn": "arn:aws:iam::0123456789012:role/AwsDataAPI-MyItem-dev-api_handler",
+      "role_name": "AwsDataAPI-MyItem-dev-api_handler"
+    },
+    {
+      "lambda_arn": "arn:aws:lambda:eu-west-1:0123456789012:function:AwsDataAPI-MyItem-dev",
+      "name": "api_handler",
+      "resource_type": "lambda_function"
+    },
+    {
+      "name": "rest_api",
+      "resource_type": "rest_api",
+      "rest_api_id": "dm8906f6ae",
+      "rest_api_url": "https://dm8906f6ae.execute-api.eu-west-1.amazonaws.com/dev/"
+    }
+  ],
+  "SearchConfig": {
+    "DeliveryStreams": {
+      "Metadata": {
+        "DestinationDeliveryStreamARN": "arn:aws:firehose:eu-west-1:0123456789012:deliverystream/AwsDataAPI-MyItem-dev-ES-Metadata",
+        "SourceStreamARN": "arn:aws:dynamodb:eu-west-1:0123456789012:table/MyItem-dev-Metadata/stream/2019-05-30T14:24:03.342"
+      },
+      "Resource": {
+        "DestinationDeliveryStreamARN": "arn:aws:firehose:eu-west-1:0123456789012:deliverystream/AwsDataAPI-MyItem-dev-ES-Resource",
+        "SourceStreamARN": "arn:aws:dynamodb:eu-west-1:0123456789012:table/MyItem-dev/stream/2019-05-30T14:17:45.238"
+      }
+    },
+    "ElasticSearchDomain": {
+      "ARN": "arn:aws:es:eu-west-1:0123456789012:domain/data-lake",
+      "DomainId": "0123456789012/data-lake",
+      "ElasticSearchEndpoint": "https://vpc-data-lake-l2o4lui4xbsq7doslutlzeyqoy.eu-west-1.es.amazonaws.com"
+    }
+  },
+  "SearchSetup": {
+    "ElasticSearchDomain": "data-lake",
+    "FailedSearchIndexRecordBucket": "meyersi-ire",
+    "FirehoseDeliveryIamRoleARN": "arn:aws:iam::0123456789012:role/firehose_delivery_role"
+  },
+  "Stage": "dev",
+  "Status": "ACTIVE",
+  "StorageHandler": "dynamo_data_api",
+  "StorageTable": "MyItem-dev",
+  "StrictOCCV": "false",
+}
+```
