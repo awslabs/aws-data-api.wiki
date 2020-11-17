@@ -77,4 +77,10 @@ HTTP/1.1 200 OK
 
 # Allowing developers to extend Item structure
 
+Because Data API's are based on JSON Schema, you can allow developers who build applications with a Namespace to extend the structure of Resources and Metadata as needed. There are no hard-and-fast rules about when you should allow Schema extension vs using Metadata, but keep in mind that any Attributes on the Resource will be returned when you fetch the Item. It may be that having very 'wide' Resources will cause you to move more data than is needed, and optional or infrequently used properties would be better stored as Metadata.
+
+If you do wish to allow developers to extend either Resource or Metadata objects, simply add `additionaProperties: true` to the Schema.
+
 # Removing Schemas
+
+You can delete a Schema from a Namespace's Resources or Metadata at any time. You do this by calling issuing an `http DELETE https://<endpoint>/<stage>/<namespace>/schema/<resource | metadata>` request or using the client `delete_schema()` method. Please note that for a short period of time (dictated by the API's `SCHEMA_VALIDATION_REFRESH_HITCOUNT`), schemas will still be validated.
