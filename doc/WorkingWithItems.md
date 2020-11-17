@@ -14,11 +14,12 @@ In general, you create an update Items by `PUT`'ing them with a URL that indicat
 
 ```
 http PUT https://<myapi-stage>/customer/123
-{"Resource": 
-	{"FirstName": "John",
-	 "LastName": "Doe",
-	 "MI": "F",
-	 "Salutation": "MR"
+{
+	"Resource": {
+		"FirstName": "John",
+		"LastName": "Doe",
+		"MI": "F",
+		"Salutation": "MR"
 	}
 }
 ```
@@ -27,12 +28,13 @@ or
 
 ```
 http PUT https://<myapi-stage>/customer
-{"Resource": 
-	{"CustomerID": 123,
-	 "FirstName": "John",
-	 "LastName": "Doe",
-	 "MI": "F",
-	 "Salutation": "MR"
+{
+	"Resource": {
+		"CustomerID": 123,
+		"FirstName": "John",
+		"LastName": "Doe",
+		"MI": "F",
+		"Salutation": "MR"
 	}
 }
 ```
@@ -43,9 +45,10 @@ You can perform the same API requests, but with Metadata:
 
 ```
 http PUT https://<myapi-stage>/customer/123
-{"Metadata": 
-	{"CostCenter": 9984,
-	 "DataLocale": NAMER"
+{
+	"Metadata": {
+		"CostCenter": 9984,
+		"DataLocale": NAMER"
 	}
 }
 ```

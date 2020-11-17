@@ -16,22 +16,26 @@ or
 
 ```
 http DELETE https://<myapi-stage>/customer
-{"CustomerID":123}
+{
+	"CustomerID":123
+}
 ```
 
 from the Data API SDK's, this is implemented as a simple resource delete:
 
-`client.delete_resource(id=123)`
+`client.delete_resource(data_type='customer', item_id=123)`
 
 In both of these operations, you can supply an optional parameter `DeleteMode`, which may change the default behaviour of the deletion. For example, if you have configured 'Soft' deletes on the Namespace, you can add `DeleteMode=Tombstone` (or `delete_mode=params.DELETE_MODE_TOMBSTONE` in the sdk's) to force a Tombstone deletion. Please note that your ability to use this parameter is governed by [Administrative](Administration) permissions for the Namespace (`AllowRuntimeDeleteModeChanges=True`). If this parameter is set of `False` (the default) then the delete operation will fail with an `HTTP 400 - InvalidArgumentsException`.
 
 ### Deleting Metadata
 
-You can also choose just to delete `Metadata` for an Item by including the `Metadata` stub argument, or by calling the `client.delete_metadata(id=?)` method:
+You can also choose just to delete `Metadata` for an Item by including the `Metadata` stub argument, or by calling the `client.delete_metadata(data_type=?, item_id=?)` method:
 
 ```
 http DELETE https://<myapi-stage>/customer/123
-{"Metadata":{}}
+{
+	"Metadata":{}
+}
 ```
 
 ### Restoring

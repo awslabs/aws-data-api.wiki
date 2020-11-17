@@ -1,3 +1,13 @@
+# Data API Security
+
+## Encryption
+
+When you provision a new API Namespace, you can supply a KMS Key to be used to encrypt the underlying DynamoDB storage for the Data API (both Resources and Metadata), and encryption using KMS keys is also available when you:
+
+* Underlying DynamoDB Table Streams for Resources & Metadata
+* Export API Namespace data to S3
+* Configure Data API's to deliver data to ElasticSearch via Firehose (Delivery Streams will be encrypted)
+
 ## Optional IAM Roles
 
 ### Firehose Delivery Role

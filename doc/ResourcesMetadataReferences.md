@@ -13,10 +13,12 @@ For example, Customer `239408092` stored in us-east-1:
 ```
 arn:aws:dapi:us-east-1:<account>:customer:239408092
 
-{"FirstName": John,
- "LastName": Doe",
- "MI": "F",
- "Salutation": "MR"}
+{
+	"FirstName": John,
+	"LastName": Doe",
+	"MI": "F",
+	"Salutation": "MR"
+}
 ```
 
 Resource structure can be constrained by applying a JSON Schema constraint to the Namespace. This JSON Schema may allow for developers to extend the structure of your Resource, or not. See [Schemas](Schemas) for more information on the usage of Schemas.
