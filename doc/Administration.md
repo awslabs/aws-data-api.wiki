@@ -199,3 +199,23 @@ The following is an example of the structure of an `ApiMetadata` entry, for an o
   "StrictOCCV": "false",
 }
 ```
+
+## Uninstalling Data API's
+
+Should you wish to remove Data API's from an account, you can simply sign in as an administrative user for that account, and export `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `SESSION_TOKEN` if required. With your `AWS_REGION` set to where Data API's are deployed, you can then issue command:
+
+`chalice delete`
+
+This will drop all the Chalice managed infrastructure that makes up Data API's, including:
+
+* CloudFront Distributions used for private domains
+* API Gateways used for hosting the Data API
+* Lambda functions implementing Data API features
+
+However, it will not delete:
+
+* Underlying Data API storage either for administration, configuration, or namespaces
+* The AWS Glue Catalog Databases and associated tables
+* AWS Glue Crawlers
+* Firehose Delivery Streams for ElasticSearch
+* Additional IAM Roles you created to enable access to other resources.
