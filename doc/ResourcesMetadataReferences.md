@@ -40,7 +40,7 @@ arn:aws:dapi:us-east-1:<account>:customer:239408092
 
 Like Resources, Metadata can have a JSON Schema applied, which then requires that Metadata conform to the definition provided by the Administrator, as well as allowing Metadata structure extension. See [Schemas](Schemas) for more.
 
-Metadata is not intended to allow you to store one-to-many type relationships against a Resource, but if that use case works best for you, then you can certainly do so. Please see [Metadata Examples](MetadataExamples) for more information.
+Metadata is not intended to allow you to store one-to-many type relationships against a Resource, but if that use case works best for you, then you can certainly do so.
 
 ## Attributes
 
@@ -59,5 +59,3 @@ arn:aws:dapi:us-east-1:<account>:customer:239408092
 "Metadata": {"CostCenter":4493, "DataLocale":"NAMER"},
 "References": [{"Resource":"arn:aws:dapi:us-east-1:<account>:customer: 69075067", "Relationship": "Spouse"}]
 ```
-
-See [References Examples](ReferencesExamples) for more information.
