@@ -17,6 +17,10 @@ So for example the Customer namespace in the Dev stage of your Data API would ha
 
 These catalog tables allow you to query API data directly (read-only) through [Athena Federated Queries](https://aws.amazon.com/blogs/big-data/query-any-data-source-with-amazon-athenas-new-federated-query/).
 
+## Athena Queries
+
+You can query Data API tables at rest, as registered with the Glue Catalog by following this guide: https://github.com/awslabs/aws-athena-query-federation/tree/master/athena-dynamodb.
+
 ## S3 Export
 
 If you don't want to directly access API data from your data lake, or with to create copies of API data, you can use the `/export` operation:
