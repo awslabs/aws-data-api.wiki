@@ -60,7 +60,7 @@ arn:aws:dapi:us-east-1:<account>:customer:239408092
 "References": [{"Resource":"arn:aws:dapi:us-east-1:<account>:customer: 69075067", "Relationship": "Spouse"}]
 ```
 
-# FAQ
+## FAQ
 
 __Q: When should I use Metadata vs allowing Resources to be extendeed?__
 
