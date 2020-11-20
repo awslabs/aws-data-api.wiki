@@ -59,3 +59,9 @@ arn:aws:dapi:us-east-1:<account>:customer:239408092
 "Metadata": {"CostCenter":4493, "DataLocale":"NAMER"},
 "References": [{"Resource":"arn:aws:dapi:us-east-1:<account>:customer: 69075067", "Relationship": "Spouse"}]
 ```
+
+# FAQ
+
+__Q: When should I use Metadata vs allowing Resources to be extendeed?__
+
+That's up to you. In general, if you allow Resources to be extended (by adding a Schema with `additionaProperties=true`, then anything that is added to Resource will be returned on each GET request. This could become costly if you store a large amount of non-essential data against frequently queried items. In this case, storing additional attributes of a Resource in Metadata makes more sense, and will help you to keep overhead of a Resource low. In general, Resources will typically be used for 'stuff you know about and always want to to manage', while  Metadata could be considered more unstructure and flexible over time.

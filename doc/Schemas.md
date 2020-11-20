@@ -84,3 +84,44 @@ If you do wish to allow developers to extend either Resource or Metadata objects
 # Removing Schemas
 
 You can delete a Schema from a Namespace's Resources or Metadata at any time. You do this by calling issuing an `http DELETE https://<endpoint>/<stage>/<namespace>/schema/<resource | metadata>` request or using the client `delete_schema()` method. Please note that for a short period of time (dictated by the API's `SCHEMA_VALIDATION_REFRESH_HITCOUNT`), schemas will still be validated.
+
+# Schema Setup Scenarios
+
+The following are a few scenarios that may help you to plan for creating and managing Schemas relative to previous database architectures, though are not comprehensive:
+
+## Replicating RDBMS 3NF Data Models with Flat Tables
+
+* Apply a Schema to Resources that only includes scalar (non-object) types, such as `string`, `int` or `date`.
+* Do not allow Schema Extension `additionaProperties=false`
+* Do not allow Metadata access
+
+In this model, each Namespace will be analogous to a single Relational table, and you can use References to create FK type connections
+
+## RDBMS Parent to Child Relational Structures
+
+* Apply a Schema to Resources that include an Object type, which will contain the data model for the 'child' table structure.
+
+or
+
+* Use the above 3NF model with References to link child objects to parents (and/or vice versa) and create business logic to check References with `/upstream` and `/downstream` as required.
+
+## Relational Like Data Model with Flexibility
+
+* Apply a relational type 'flat' schema to Resources
+* Do not allow Schema Extension `additionaProperties=false`
+* Do not create a Metadata Schema
+* Store additional attributes for the Resource in Metadata
+
+or
+
+* Apply a relational type 'flat' Schema to Resources
+* Do allow Schema Extension `additionaProperties=true`
+* Do not use Metadata
+* Store additional attributes for the Resource in properties created by the developer or end-user at run time
+
+## Hybrid Relational/Document architecture
+
+* Apply a relational type 'flat' Schema to Resources for well known Attributes
+* Do not allow Schema Extension `additionaProperties=false`
+* Allow developers to push Metadata Schemas with each software release or allow the application logic to apply a Metadata Schema created by the end user. Alternatively, you may not wish to apply a Metadata schema at all.
+* Store document structure in Metadata
