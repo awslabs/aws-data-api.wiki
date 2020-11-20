@@ -18,11 +18,11 @@ AWS Lambda automatically logs to CloudWatch logs using a LogGroup based upon the
 
 By default, Data API's will log `INFO`, `WARNING`, and `ERROR` messages, which are only the most essential events that will be logged. This will include all application level Warnings and Errors, as well as events such as new Namespace creations, refreshes of Data API caches due to configuration updates, and so on. You can also set the log level to `DEBUG` by updating the specific Lambda Function for an activity and Stage's environment variable `LOG_LEVEL`:
 
-![lambda-env-vars](lambda-env-var.png)
+[[/doc/lambda-env-var.png|lambda-env-vars]]
 
 When setting DEBUG logs, you will see all procedural annotations from the code, as well as all method invocation signatures and arguments. For example:
 
-![lambda-debug-example](debug-log-example.png)
+[[/doc/debug-log-example.png|lambda-debug-example]]
 
 
 ## Monitoring
