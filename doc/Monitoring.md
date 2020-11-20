@@ -41,3 +41,24 @@ Data API's leverage a serverless architecture to limit the need for operational 
 ### Additional Resources
 
 * [Monitoring Serverless Applications](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-monitoring.html)
+
+## AWS X-Ray Tracing
+
+AWS Data API's includes support for AWS X-Ray, a distributed tracing service which helps developers analyze and debug production, distributed applications, such as those built using a microservices architecture. With X-Ray enabled, you can see a dependency graph for all calls and AWS Services involved in AWS Data API's. This will allow you to see your most expensive requests, and to potentially tune your application (though no changes should be required).
+
+To enable X-Ray, you need to deploy Data API's with the `--enable-xray` option, which will inject the following configuration into `.chalice/config.json`:
+
+```
+"XRAY_ENABLED": true,
+"AWS_XRAY_CONTEXT_MISSING": "LOG_ERROR",
+"AWS_XRAY_TRACING_NAME": "AwsDataAPI-<stage>"
+```
+
+* `XRAY_ENABLED` - Flag turning on X-Ray patching of the boto3 SDK
+* `AWS_XRAY_CONTEXT_MISSING` - tells the X-Ray SDK what to do if an existing Trace Context isn't already manually opened by the codebase. Log Error will simply let you know that a tracing context has been created.
+* `AWS_XRAY_TRACING_NAME` - tells AWS X-Ray what name to use for the X-Ray Context. You will use this name within the X-Ray Service to view the call graph and performance.
+
+When correctly activated, you will then be able to see a service map similar to the below in the AWS X-Ray Console:
+
+[[xray.png|example xray trace]]
+
