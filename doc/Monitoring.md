@@ -60,5 +60,8 @@ To enable X-Ray, you need to deploy Data API's with the `--enable-xray` option, 
 
 When correctly activated, you will then be able to see a service map similar to the below in the AWS X-Ray Console:
 
-[[xray.png|example xray trace]]
+[[/doc/xray.png|example xray trace]]
 
+Please note that X-Ray does create a small performance overhead to execution during runtime, and so should only be turned on periodically in Production workloads. When Data API's is deployed with X-Ray support, you can simply change the value of `XRAY_ENABLED` to `false` in the Data API Lambda function configuration:
+
+[[/doc/xray-change-env.png|changing xray trace]]
