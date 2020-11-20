@@ -147,7 +147,7 @@ Following deployment of a stage with custom domain information, please follow th
 
 In the end, it will look like this:
 
-![arecord.png](arecord.png)
+[[/doc/arecord.png|a record example]]
 
 Alternatively, you can issue following command with the CLI, using values from above:
 
