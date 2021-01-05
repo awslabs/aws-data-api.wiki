@@ -29,12 +29,12 @@ In both of these operations, you can supply an optional parameter `DeleteMode`, 
 
 ### Deleting Metadata
 
-You can also choose just to delete `Metadata` for an Item by including the `Metadata` stub argument, or by calling the `client.delete_metadata(data_type=?, item_id=?)` method:
+You can also choose just to delete `Metadata` for an Item by including the `Metadata` stub argument as an empty list, or by calling the `client.delete_metadata(data_type=?, item_id=?)` method:
 
 ```
 http DELETE https://<myapi-stage>/customer/123
 {
-	"Metadata":{}
+	"Metadata":[]
 }
 ```
 
